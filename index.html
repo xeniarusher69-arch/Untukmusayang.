@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Sulis Khoirunnisa ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg,#200b25,#541b43,#a13d68);
+  color: white;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  position: relative;
+  z-index: 2;
+}
+
+.heart {
+  font-size: 65px;
+  animation: beat 1s infinite;
+  filter: drop-shadow(0 0 15px pink);
+}
+
+@keyframes beat {
+  0%,100% {transform:scale(1);}
+  50% {transform:scale(1.2);}
+}
+
+h1 {
+  color: #ffd4e5;
+  font-size: 29px;
+  margin: 20px 0;
+  text-shadow: 0 0 15px #ff80b5;
+}
+
+.subtitle {
+  color: #fbd6e6;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+.card {
+  width: 100%;
+  max-width: 390px;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 22px;
+  padding: 25px;
+  margin-top: 25px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 40px #13081366;
+}
+
+.card p {
+  line-height: 1.9;
+  font-size: 16px;
+  color: #fff0f6;
+}
+
+button {
+  background: linear-gradient(45deg,#ff6b9c,#ffb1ce);
+  border: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  color: #541b43;
+  font-weight: bold;
+  font-size: 15px;
+  margin-top: 25px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #ff80b5;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+#surat {
+  display: none;
+  margin-top: 25px;
+  animation: muncul 1s;
+}
+
+@keyframes muncul {
+  from {opacity:0;transform:translateY(20px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+.falling {
+  position: fixed;
+  top: -30px;
+  animation: jatuh linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes jatuh {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.footer {
+  margin-top: 30px;
+  font-size: 12px;
+  color: #f8bfd6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="heart">❤️</div>
+
+  <div class="subtitle">A LITTLE MESSAGE FOR YOU</div>
+
+  <h1>Sulis Khoirunnisa</h1>
+
+  <div class="card">
+    <p>
+      Ada banyak hal indah di dunia ini,
+      tetapi terkadang satu nama saja
+      sudah cukup untuk membuat seseorang
+      tersenyum tanpa alasan.
+    </p>
+
+    <button onclick="bukaSurat()">
+      Buka Pesan Cinta 💌
+    </button>
+
+    <div id="surat">
+      <p id="pesan"></p>
+    </div>
+  </div>
+
+  <div class="footer">
+    Dibuat dengan sepenuh hati ❤️<br>
+    Special for Sulis Khoirunnisa
+  </div>
+
+</div>
+
+<script>
+const tulisan = `
+Untuk Sulis Khoirunnisa ❤️
+
+Aku tidak tahu bagaimana cara terbaik
+untuk menjelaskan tentang perasaan.
+
+Namun satu hal yang ingin aku sampaikan,
+kamu adalah seseorang yang pantas
+mendapatkan kebahagiaan.
+
+Aku tidak menjanjikan dunia yang sempurna,
+tetapi aku percaya bahwa cinta yang tulus
+selalu berusaha menjaga, menghargai,
+dan tidak mudah menyerah.
+
+Semoga senyummu selalu punya alasan
+untuk tetap bersinar.
+
+Karena kamu begitu berharga. ❤️
+
+With love, for you.
+`;
+
+let sudahBuka = false;
+
+function bukaSurat() {
+  if (sudahBuka) return;
+  sudahBuka = true;
+
+  const surat = document.getElementById("surat");
+  const pesan = document.getElementById("pesan");
+
+  surat.style.display = "block";
+
+  let i = 0;
+
+  function ketik() {
+    if (i < tulisan.length) {
+      pesan.innerHTML += tulisan.charAt(i) === "\n"
+        ? "<br>"
+        : tulisan.charAt(i);
+      i++;
+      setTimeout(ketik, 45);
+    }
+  }
+
+  ketik();
+}
+
+function buatHati() {
+  const hati = document.createElement("div");
+  hati.className = "falling";
+  hati.innerHTML = ["❤️","💕","💗","🌸","💖"][
+    Math.floor(Math.random()*5)
+  ];
+
+  hati.style.left = Math.random()*100 + "vw";
+  hati.style.fontSize = (15+Math.random()*20)+"px";
+  hati.style.animationDuration = (4+Math.random()*5)+"s";
+
+  document.body.appendChild(hati);
+
+  setTimeout(() => hati.remove(),9000);
+}
+
+setInterval(buatHati,400);
+</script>
+
+</body>
+</html>
